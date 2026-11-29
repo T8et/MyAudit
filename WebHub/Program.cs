@@ -1,3 +1,5 @@
+using Common.HttpServices;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +7,11 @@ builder.Services.AddControllersWithViews();
 
 // Get the api services url link
 var apiUrl = builder.Configuration.GetValue<string>("ApiServices")!;
+
+builder.Services.AddHttpClient<ISrvcHttp, SrvcHttp>(client =>
+{
+    client.BaseAddress = new Uri(apiUrl);
+});
 
 var app = builder.Build();
 

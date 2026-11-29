@@ -5,13 +5,13 @@ using System.Text;
 
 namespace Common.HttpServices
 {
-    public class SrvcHttp
+    public class SrvcHttp : ISrvcHttp
     {
         private readonly HttpClient _httpClient;
 
         public SrvcHttp(HttpClient httpClient)
         {
-            this._httpClient = httpClient;
+            _httpClient = httpClient;
         }
 
         public async Task<T> SendAsync<T>(string url, ReqType reqType, object? data = null)
