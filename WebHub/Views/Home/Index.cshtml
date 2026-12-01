@@ -4,17 +4,6 @@
 
 @section Styles {
     <style>
-        *{
-            scroll-behavior: smooth;
-        }
-        body{
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-image: url(./Resource/one.jpg);
-            background-size: cover;
-        }
         .container-card{
             width: 100%;
             max-width: 480px;
@@ -40,13 +29,13 @@
         .inputgroup input[type="text"], input[type="password"]{
             display: inline-block;
             height: 40px;
-            width: 300px;
+            width: 310px;
             border-radius: 10px;
             padding-left: 10px;
             font-size: 1rem;
         }
         .inputgroup i{
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             position: absolute;
             left: 275px;
             top: 50%;
@@ -63,13 +52,24 @@
             background-color: silver;
             font-size: 1rem;
         }
+        input[type="Submit"]:hover{
+            background-color: black;
+            color: white;
+        }
+        .card-footer{
+            display : flex;
+            margin-top: 5px;
+        }
+        .card-footer a{
+            text-decoration: none;
+        }
     </style>
 }
 
 <div class="container-card">
     <div class="card-header">
         <h2>Expense Tracker</h2>
-        <p>Welcome back please login to your account</p>
+        <p style="font-size:12px;">Welcome back please login to your account</p>
     </div>
     <div class="card-body">
         <form action="">
@@ -81,12 +81,16 @@
                 <input type="password" name="userpass" id="userpass" placeholder="Password" maxlength="8">  
                 <i class="fa-solid fa-eye"></i>      
             </div>
-            <div class="radiogroup">
+            <div class="radiogroup" style="font-size:12px;">
                 <input type="checkbox" name="rcheck" id="rcheck"> Remember Me
             </div>
             <input type="submit" value="Login">
         </form>
     </div>
+    <div class="card-footer" style="font-size:12px;">
+        <p>Not a member!</p>&nbsp;<a href="#">Create Account</a>
+    </div>
+
 </div>
 
 @section Scripts {
