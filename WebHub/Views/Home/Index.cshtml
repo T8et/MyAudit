@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Login Page";
 }
 
 @section Styles {
@@ -72,7 +72,7 @@
         <p style="font-size:12px;">Welcome back please login to your account</p>
     </div>
     <div class="card-body">
-        <form action="">
+        <form method="post" action="/Home/SignIn/">
             <div class="inputgroup">
                 <input type="text" placeholder="User Code" maxlength="10">
                 <i class="fa-regular fa-circle-user"></i>

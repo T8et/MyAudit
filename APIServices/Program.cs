@@ -4,6 +4,7 @@ using DataHub.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Scalar.AspNetCore;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +25,16 @@ builder.Services.AddScoped<SrvcGrpDtl>();
 builder.Services.AddScoped<SrvcTran>();
 builder.Services.AddScoped<RspCommon<BtUser>>();
 builder.Services.AddScoped<RspCommon<ResponseModel>>();
+
+string keyString = builder.Configuration["EncryptKey:Key"]!;
+string ivString = builder.Configuration["EncryptKey:IV"]!;
+
+// Convert to byte[]
+byte[] key = Encoding.UTF8.GetBytes(keyString);
+byte[] iv = Encoding.UTF8.GetBytes(ivString);
+
+// Register EncDecSrvc as a singleton or scoped service
+builder.Services.AddSingleton(new SrvcToken(key, iv));
 
 var app = builder.Build();
 
