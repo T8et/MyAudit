@@ -51,7 +51,7 @@ namespace WebHub.Controllers
             {
                 TempData["isSuccess"] = false;
                 TempData["message"] = "Invalid User";
-                return RedirectToAction("Login");
+                return RedirectToRoute("Home");
             }
 
             // Decrypt token
@@ -64,7 +64,7 @@ namespace WebHub.Controllers
                 TempData["isSuccess"] = false;
                 TempData["message"] = "Session Expired";
                 HttpContext.Response.Cookies.Delete("Authorization");
-                return RedirectToAction("Login");
+                return RedirectToRoute("Home");
             }
 
             var opts = new CookieOptions
