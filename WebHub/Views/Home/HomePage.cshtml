@@ -2,5 +2,111 @@
     ViewData["Title"] = "Home Page";
 }
 
-<h2>Home Page</h2>
+@section Styles{
+    <style>
+        .purchase-card {
+            background: #fff;
+            width: 100%;
+            max-width: 700px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.12);
+        }
 
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-yellow {
+            background: #fff9c4;
+            border: 2px solid #ffd600;
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .btn-custom {
+            min-width: 90px;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+}
+
+<div class="purchase-card">
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+        <div><h2 class="mb-0">Expense Tracker</h2></div>
+        <div class="p-2 bg-white border border-2 text-dark rounded">Thet Pan</div>
+    </div>
+    <!-- Top Buttons -->
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+        <div class="action-buttons">
+            <button class="btn btn-secondary btn-custom">Add</button>
+            <button class="btn btn-warning btn-custom">Edit</button>
+            <button class="btn btn-danger btn-custom">Delete</button>
+        </div>
+    </div>
+
+    <!-- Purchase Date -->
+    <div class="mb-4">
+        <label class="section-title">Purchase Date</label>
+        <input type="date" class="form-control input-yellow">
+    </div>
+
+    <!-- Item & Cost -->
+    <div class="row mb-4">
+        <div class="col-md-8 mb-3 mb-md-0">
+            <label class="section-title">Item Name</label>
+            <input type="text" class="form-control input-yellow">
+        </div>
+
+        <div class="col-md-4">
+            <label class="section-title">Cost</label>
+            <input type="number" class="form-control input-yellow">
+        </div>
+    </div>
+
+    <!-- Remark -->
+    <div class="mb-4">
+        <label class="section-title">Remark</label>
+        <textarea rows="3" class="form-control input-yellow"></textarea>
+    </div>
+
+    <!-- Save -->
+    <div class="text-end mb-4">
+        <button class="btn btn-success px-5">
+            Save
+        </button>
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="footer-actions mb-4">
+        <button class="btn btn-outline-primary flex-fill">
+            Check Bill
+        </button>
+
+        <button class="btn btn-outline-secondary flex-fill">
+            Detail Cost
+        </button>
+    </div>
+
+    <!-- Information Tab -->
+    <div class="card border-0 bg-light">
+        <div class="card-header text-center fw-bold">
+            Information Tab
+        </div>
+
+        <div class="card-body text-center text-muted">
+            Information will appear here...
+        </div>
+    </div>
+</div>
