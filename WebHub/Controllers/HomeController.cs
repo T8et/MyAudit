@@ -1,7 +1,9 @@
 using Azure.Core;
 using Common.HttpServices;
+using Common.Response;
 using Common.Services;
 using Common.WebResponse;
+using DataHub.Models;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using System.Diagnostics;
@@ -89,7 +91,38 @@ namespace WebHub.Controllers
 
         public async Task<IActionResult> HomePage()
         {
-            return View();
+            var authData = HttpContext.Session.GetString("Authorization");
+
+            if (!string.IsNullOrEmpty(authData))
+            {
+                var parts = authData.Split(':');
+
+                var token = parts[0];
+                var reqAcc = parts.Length > 1 ? parts[1] : "";
+
+                if(string.IsNullOrEmpty(token) || string.IsNullOrEmpty(reqAcc))
+                {
+                    TempData["isSuccess"] = false;
+                    TempData["message"] = "Invalid session data";
+                    return RedirectToRoute("Home");
+                }
+
+                var result = await _http.SendAsync<RspCommon<BtUser>>(
+                    $"User/{reqAcc}",
+                    ReqType.GET
+                );
+
+                var account = result.Data;
+
+                var tranlist = await _http.SendAsync<RspCommon<BtTran>>(
+                    $"Tran",
+                    ReqType.GET
+                );
+
+                var list = tranlist.Data;
+                return View(account);
+            }
+            return RedirectToRoute("Home");
         }
     }
 }
