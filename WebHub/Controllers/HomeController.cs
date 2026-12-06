@@ -114,13 +114,20 @@ namespace WebHub.Controllers
 
                 var account = result.Data;
 
-                var tranlist = await _http.SendAsync<RspCommon<BtTran>>(
+                var tranlist = await _http.SendAsync<RspCommon<ResponseModel>>(
                     $"Tran",
                     ReqType.GET
                 );
 
                 var list = tranlist.Data;
-                return View(account);
+
+                var RespHomePage = new RespHomePage
+                {
+                    UserData = account,
+                    TranData = list!.tranlst
+                };
+
+                return View(RespHomePage);
             }
             return RedirectToRoute("Home");
         }

@@ -1,4 +1,4 @@
-﻿@model BtUser
+﻿@model RespHomePage
 
 @{
     ViewData["Title"] = "Home Page";
@@ -143,7 +143,7 @@
             <h4>Expense Tracker</h4>
         </div>
         <div class="header-label">
-            <a href="#">@Model.UserName</a>
+            <a href="#">@Model.UserData?.UserName</a>
         </div>
     </div>
     <div class="card-content">
@@ -164,48 +164,15 @@
                         <th>Item Cost</th>
                         <th>Created By</th>
                     </tr>
-                    <tr>
-                        <td>01-01-2026</td>
-                        <td>Vegetable</td>
-                        <td>1000</td>
-                        <td>ThetP</td>
-                    </tr>
-                    <tr>
-                        <td>01-01-2026</td>
-                        <td>Vegetable</td>
-                        <td>1000</td>
-                        <td>ThetP</td>
-                    </tr>
-                    <tr>
-                        <td>01-01-2026</td>
-                        <td>Vegetable</td>
-                        <td>1000</td>
-                        <td>ThetP</td>
-                    </tr>
-                    <tr>
-                        <td>01-01-2026</td>
-                        <td>Vegetable</td>
-                        <td>1000</td>
-                        <td>ThetP</td>
-                    </tr>
-                    <tr>
-                        <td>01-01-2026</td>
-                        <td>Vegetable</td>
-                        <td>1000</td>
-                        <td>ThetP</td>
-                    </tr>
-                    <tr>
-                        <td>01-01-2026</td>
-                        <td>Vegetable</td>
-                        <td>1000</td>
-                        <td>ThetP</td>
-                    </tr>
-                    <tr>
-                        <td>01-01-2026</td>
-                        <td>Vegetable</td>
-                        <td>1000</td>
-                        <td>ThetP</td>
-                    </tr>
+                    @foreach (var tran in Model.TranData!)
+                    {
+                        <tr>
+                            <td>@tran.TranDate</td>
+                            <td>@tran.ItemDesc</td>
+                            <td>@tran.ItemCost</td> 
+                            <td>@tran.UserLog</td>
+                        </tr>
+                    }
             </table>
             </div>     
             <div class="card-content-footer">

@@ -1,0 +1,14 @@
+﻿using DataHub.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Common.WebResponse
+{
+    public class RespHomePage
+    {
+        public BtUser? UserData { get; set; }
+
+        public List<BtTran>? TranData { get; set; }
+    }
+}
