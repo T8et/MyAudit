@@ -8,7 +8,7 @@
     <style>
         .card{
             width: 100%;
-            max-width: 480px;
+            max-width: 500px;
             padding: 30px;
             border-radius: 20px;
             border: 3px solid rgba(255,255,255,.2);
@@ -94,6 +94,10 @@
             color: black;
             font-size: 12px;
         }
+
+        .card-content-control a:hover {
+            color: white;
+        }
         .card-content-control{
             display: flex;
             justify-content: flex-end;
@@ -115,12 +119,21 @@
             background-color: #16b85a;
             margin-right: 2px;
             min-width: 100px;
-            text-align: center;          
+            text-align: center;     
+            color: black; 
         }
         .btn-detailcost{
             background-color: #e3a909;
             min-width: 100px;
             text-align: center;
+        }
+
+        .btn-checkbill a, .btn-detailcost a{
+            color: black;
+        }
+
+        .btn-checkbill a:hover, .btn-detailcost a:hover {
+            color: white;
         }
         .card-footer{
             display: flex;
@@ -154,6 +167,7 @@
             <div class="card-content-control">
                 <div class="controls">
                     <a href="#"><i class="fa-solid fa-plus"></i> New</a>
+                    <a href="#"></a>
                 </div>
             </div>
             <div class="card-content-container">
@@ -192,5 +206,8 @@
         <div class="card-footer-header">
             <p>2026 Dec 17 to 18 Conso Release...</p>
         </div>                        
+    </div>
+    <div class="page-footer">
+
     </div>
 </div>
