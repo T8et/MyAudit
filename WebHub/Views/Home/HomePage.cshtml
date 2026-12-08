@@ -86,17 +86,22 @@
         .card-content-control{
             text-align: end;
         }
+        .card-content-control .controls {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
         .card-content-control a{
             text-decoration: none;
             display: inline-block;
-            padding: 8px;
-            background-color: rgb(62, 98, 99);
+            padding: 5px;
             color: black;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .card-content-control a:hover {
-            color: white;
+            color: silver;
         }
         .card-content-control{
             display: flex;
@@ -166,8 +171,9 @@
         <div class="card-content-body">
             <div class="card-content-control">
                 <div class="controls">
-                    <a href="#"><i class="fa-solid fa-plus"></i> New</a>
-                    <a href="#"></a>
+                    <a href="/Home/Ascending" alt="Ascending"><i class="fa-solid fa-circle-arrow-up"></i></a>
+                    <a href="/Home/Descending" alt="Descending"><i class="fa-solid fa-circle-arrow-down"></i></a>
+                    <a href="#" alt="New"><i class="fa-solid fa-circle-plus"></i></a>
                 </div>
             </div>
             <div class="card-content-container">
@@ -187,7 +193,7 @@
                             <td>@tran.UserLog</td>
                         </tr>
                     }
-            </table>
+                </table>
             </div>     
             <div class="card-content-footer">
                 <div class="btn-checkbill">

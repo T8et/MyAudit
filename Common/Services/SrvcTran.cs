@@ -29,6 +29,26 @@ namespace Common.Services
             return RspCommon<ResponseModel>.DataNotExist("401", "No transactions found");
         }
 
+        public async Task<RspCommon<ResponseModel>> GetTranAscending()
+        {
+            var result = await _db.BtTrans.OrderBy(t => t.TranDate).ToListAsync();
+            if (result is not null)
+            {
+                return RspCommon<ResponseModel>.Success("200", "Transactions retrieved successfully", new ResponseModel() { tranlst = result });
+            }
+            return RspCommon<ResponseModel>.DataNotExist("401", "No transactions found");
+        }
+
+        public async Task<RspCommon<ResponseModel>> GetTranDescending()
+        {
+            var result = await _db.BtTrans.OrderByDescending(t => t.TranDate).ToListAsync();
+            if (result is not null)
+            {
+                return RspCommon<ResponseModel>.Success("200", "Transactions retrieved successfully", new ResponseModel() { tranlst = result });
+            }
+            return RspCommon<ResponseModel>.DataNotExist("401", "No transactions found");
+        }
+
         public async Task<RspCommon<BtTran>> GetTranId(string id)
         {
             var result = await _db.BtTrans.Where(t => t.TranId == id).FirstOrDefaultAsync();

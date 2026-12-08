@@ -23,6 +23,20 @@ namespace APIServices.Controllers
             return Ok(transList);
         }
 
+        [HttpGet("Ascend")]
+        public async Task<IActionResult> GetTransListAscending()
+        {
+            var transList = await _srvc.GetTranAscending();
+            return Ok(transList);
+        }
+
+        [HttpGet("Descend")]
+        public async Task<IActionResult> GetTransListDescending()
+        {
+            var transList = await _srvc.GetTranDescending();
+            return Ok(transList);
+        }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetTransById(string id)
         {
