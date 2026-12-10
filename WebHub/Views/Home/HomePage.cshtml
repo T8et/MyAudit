@@ -1,7 +1,16 @@
 ﻿@model RespHomePage
+@using X.PagedList
+@using X.PagedList.Mvc.Core
 
 @{
     ViewData["Title"] = "Home Page";
+
+    var pagedTransactions = new StaticPagedList<BtTran>(
+        Model.lstdata!.LstResp,
+        Model.lstdata!.PageNumber,
+        Model.lstdata!.PageSize,
+        Model.lstdata!.TotalItems
+    );
 }
 
 @section Styles{
@@ -54,7 +63,8 @@
         .card-content-header p{
             font-size: 16px;
             font-weight: bold;
-             margin-bottom: 5px;
+            margin-bottom: 5px;
+            padding: 5px;
         }
         table {
             font-family: arial, sans-serif;
@@ -103,6 +113,7 @@
         .card-content-control a:hover {
             color: silver;
         }
+
         .card-content-control{
             display: flex;
             justify-content: flex-end;
@@ -184,7 +195,7 @@
                         <th>Item Cost</th>
                         <th>Created By</th>
                     </tr>
-                    @foreach (var tran in Model.TranData!)
+                    @foreach (var tran in Model.lstdata!.LstResp)
                     {
                         <tr>
                             <td>@tran.TranDate</td>
@@ -194,8 +205,18 @@
                         </tr>
                     }
                 </table>
-            </div>     
-            <div class="card-content-footer">
+            </div> 
+            <div class="card-content-control">
+                <div class="controls">
+                    @for (int i = 1; i <= Model.lstdata.TotalPages; i++)
+                    {
+                        <a href="@Url.Action("HomePage", new { page = i })">
+                            @i
+                        </a>
+                    }
+                </div>
+            </div>
+            <div class="card-content-footer"> 
                 <div class="btn-checkbill">
                     <a href="#" class="chkbill">Check Bill</a>
                 </div>

@@ -1,4 +1,5 @@
 ﻿using Common.Response;
+using Common.WebResponse;
 using DataHub.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -47,6 +48,31 @@ namespace Common.Services
                 return RspCommon<ResponseModel>.Success("200", "Transactions retrieved successfully", new ResponseModel() { tranlst = result });
             }
             return RspCommon<ResponseModel>.DataNotExist("401", "No transactions found");
+        }
+
+        public async Task<RspCommon<RespTranList>> GetTranPaginated(int pageNumber = 1, int pageSize = 8)
+        {
+            var totalItems = await _db.BtTrans.CountAsync();
+            var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+            var result = await _db.BtTrans
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+            if (result is not null)
+            {
+                var response = new RespTranList
+                {
+                    LstResp = result,
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                    TotalItems = totalItems,
+                    TotalPages = totalPages,
+                    HasPreviousPage = pageNumber > 1,
+                    HasNextPage = pageNumber < totalPages
+                };
+                return RspCommon<RespTranList>.Success("200", "Transactions retrieved successfully", response);
+            }
+            return RspCommon<RespTranList>.DataNotExist("401", "No transactions found");
         }
 
         public async Task<RspCommon<BtTran>> GetTranId(string id)

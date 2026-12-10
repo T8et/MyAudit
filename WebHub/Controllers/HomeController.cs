@@ -89,7 +89,8 @@ namespace WebHub.Controllers
         }
 
 
-        public async Task<IActionResult> HomePage()
+        [ActionName("HomePage")]
+        public async Task<IActionResult> HomePage(int page = 1)
         {
             var authData = HttpContext.Session.GetString("Authorization");
 
@@ -114,8 +115,8 @@ namespace WebHub.Controllers
 
                 var account = result.Data;
 
-                var tranlist = await _http.SendAsync<RspCommon<ResponseModel>>(
-                    $"Tran",
+                var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
+                    $"Tran/Paginated?page={page}&pageSize=8",
                     ReqType.GET
                 );
 
@@ -124,7 +125,7 @@ namespace WebHub.Controllers
                 var RespHomePage = new RespHomePage
                 {
                     UserData = account,
-                    TranData = list!.tranlst
+                    lstdata = list
                 };
 
                 return View(RespHomePage);

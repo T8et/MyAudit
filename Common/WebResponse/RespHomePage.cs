@@ -10,5 +10,7 @@ namespace Common.WebResponse
         public BtUser? UserData { get; set; }
 
         public List<BtTran>? TranData { get; set; }
+
+        public RespTranList? lstdata { get; set; }
     }
 }

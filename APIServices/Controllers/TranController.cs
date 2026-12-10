@@ -1,5 +1,6 @@
 ﻿using Common.Services;
 using DataHub.Models;
+using iTextSharp.text;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -34,6 +35,15 @@ namespace APIServices.Controllers
         public async Task<IActionResult> GetTransListDescending()
         {
             var transList = await _srvc.GetTranDescending();
+            return Ok(transList);
+        }
+
+        [HttpGet("Paginated")]
+        public async Task<IActionResult> GetTransListPaginated(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10)
+        {
+            var transList = await _srvc.GetTranPaginated(page, pageSize);
             return Ok(transList);
         }
 

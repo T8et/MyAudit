@@ -9,6 +9,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
     <PackageReference Include="Scalar.AspNetCore" Version="3.0.1" />
+	 <PackageReference Include="iTextSharp" Version="5.5.13.6" />
   </ItemGroup>
 
   <ItemGroup>
