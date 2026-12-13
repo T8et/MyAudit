@@ -30,27 +30,59 @@ namespace Common.Services
             return RspCommon<ResponseModel>.DataNotExist("401", "No transactions found");
         }
 
-        public async Task<RspCommon<ResponseModel>> GetTranAscending()
+        public async Task<RspCommon<RespTranList>> GetTranAscending(int pageNumber = 1, int pageSize=6)
         {
-            var result = await _db.BtTrans.OrderBy(t => t.TranDate).ToListAsync();
+            var totalItems = await _db.BtTrans.CountAsync();
+            var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+            var result = await _db.BtTrans
+                .OrderBy(t => t.TranDate)
+                .Skip((pageNumber -1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
             if (result is not null)
             {
-                return RspCommon<ResponseModel>.Success("200", "Transactions retrieved successfully", new ResponseModel() { tranlst = result });
+                var response = new RespTranList
+                {
+                    LstResp = result,
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                    TotalItems = totalItems,
+                    TotalPages = totalPages,
+                    HasPreviousPage = pageNumber > 1,
+                    HasNextPage = pageNumber < totalPages
+                };
+                return RspCommon<RespTranList>.Success("200", "Transactions retrieved successfully", response);
             }
-            return RspCommon<ResponseModel>.DataNotExist("401", "No transactions found");
+            return RspCommon<RespTranList>.DataNotExist("401", "No transactions found");
         }
 
-        public async Task<RspCommon<ResponseModel>> GetTranDescending()
+        public async Task<RspCommon<RespTranList>> GetTranDescending(int pageNumber = 1, int pageSize = 6)
         {
-            var result = await _db.BtTrans.OrderByDescending(t => t.TranDate).ToListAsync();
+            var totalItems = await _db.BtTrans.CountAsync();
+            var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+            var result = await _db.BtTrans
+                .OrderByDescending(t => t.TranDate)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
             if (result is not null)
             {
-                return RspCommon<ResponseModel>.Success("200", "Transactions retrieved successfully", new ResponseModel() { tranlst = result });
+                var response = new RespTranList
+                {
+                    LstResp = result,
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                    TotalItems = totalItems,
+                    TotalPages = totalPages,
+                    HasPreviousPage = pageNumber > 1,
+                    HasNextPage = pageNumber < totalPages
+                };
+                return RspCommon<RespTranList>.Success("200", "Transactions retrieved successfully", response);
             }
-            return RspCommon<ResponseModel>.DataNotExist("401", "No transactions found");
+            return RspCommon<RespTranList>.DataNotExist("401", "No transactions found");
         }
 
-        public async Task<RspCommon<RespTranList>> GetTranPaginated(int pageNumber = 1, int pageSize = 8)
+        public async Task<RspCommon<RespTranList>> GetTranPaginated(int pageNumber = 1, int pageSize = 6)
         {
             var totalItems = await _db.BtTrans.CountAsync();
             var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);

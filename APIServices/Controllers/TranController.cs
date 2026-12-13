@@ -25,23 +25,27 @@ namespace APIServices.Controllers
         }
 
         [HttpGet("Ascend")]
-        public async Task<IActionResult> GetTransListAscending()
+        public async Task<IActionResult> GetTransListAscending(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 6)
         {
-            var transList = await _srvc.GetTranAscending();
+            var transList = await _srvc.GetTranAscending(page, pageSize);
             return Ok(transList);
         }
 
         [HttpGet("Descend")]
-        public async Task<IActionResult> GetTransListDescending()
+        public async Task<IActionResult> GetTransListDescending(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 6)
         {
-            var transList = await _srvc.GetTranDescending();
+            var transList = await _srvc.GetTranDescending(page, pageSize);
             return Ok(transList);
         }
 
         [HttpGet("Paginated")]
         public async Task<IActionResult> GetTransListPaginated(
             [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 10)
+            [FromQuery] int pageSize = 6)
         {
             var transList = await _srvc.GetTranPaginated(page, pageSize);
             return Ok(transList);

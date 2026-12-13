@@ -116,7 +116,7 @@ namespace WebHub.Controllers
                 var account = result.Data;
 
                 var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
-                    $"Tran/Paginated?page={page}&pageSize=8",
+                    $"Tran/Paginated?page={page}&pageSize=6",
                     ReqType.GET
                 );
 
@@ -134,7 +134,7 @@ namespace WebHub.Controllers
         }
 
         [ActionName("Ascending")]
-        public async Task<IActionResult> Ascending()
+        public async Task<IActionResult> Ascending(int page = 1)
         {
             var authData = HttpContext.Session.GetString("Authorization");
             if (!string.IsNullOrEmpty(authData))
@@ -153,15 +153,15 @@ namespace WebHub.Controllers
                     ReqType.GET
                 );
                 var account = result.Data;
-                var tranlist = await _http.SendAsync<RspCommon<ResponseModel>>(
-                    $"Tran/Ascend",
+                var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
+                    $"Tran/Ascend?page={page}&pageSize=6",
                     ReqType.GET
                 );
                 var list = tranlist.Data;
                 var RespHomePage = new RespHomePage
                 {
                     UserData = account,
-                    TranData = list!.tranlst
+                    lstdata = list
                 };
                 return View("HomePage", RespHomePage);
             }
@@ -169,7 +169,7 @@ namespace WebHub.Controllers
         }
 
         [ActionName("Descending")]
-        public async Task<IActionResult> Descending()
+        public async Task<IActionResult> Descending(int page = 1)
         {
             var authData = HttpContext.Session.GetString("Authorization");
             if (!string.IsNullOrEmpty(authData))
@@ -188,15 +188,15 @@ namespace WebHub.Controllers
                     ReqType.GET
                 );
                 var account = result.Data;
-                var tranlist = await _http.SendAsync<RspCommon<ResponseModel>>(
-                    $"Tran/Descend",
+                var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
+                    $"Tran/Descend?page={page}&pageSize=6",
                     ReqType.GET
                 );
                 var list = tranlist.Data;
                 var RespHomePage = new RespHomePage
                 {
                     UserData = account,
-                    TranData = list!.tranlst
+                    lstdata = list
                 };
                 return View("HomePage", RespHomePage);
             }

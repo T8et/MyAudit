@@ -93,9 +93,6 @@
             max-height: 250px;
             overflow-y: auto;
         }
-        .card-content-control{
-            text-align: end;
-        }
         .card-content-control .controls {
             display: flex;
             justify-content: flex-end;
@@ -163,6 +160,13 @@
             margin: 0px;
             font-size: 12px;
         }
+        .active-page {
+            background: silver;
+        }
+
+        .active-page:hover{
+            background-color: grey;
+        }
     </style>
 }
 
@@ -208,10 +212,56 @@
             </div> 
             <div class="card-content-control">
                 <div class="controls">
-                    @for (int i = 1; i <= Model.lstdata.TotalPages; i++)
+                    @{
+                        int currentPage = Model.lstdata.PageNumber;
+                        int totalPages = Model.lstdata.TotalPages;
+                        int range = 2; // show 2 pages before and after current page
+
+                        int startPage = Math.Max(1, currentPage - range);
+                        int endPage = Math.Min(totalPages, currentPage + range);
+                    }
+
+                    @if (currentPage > 1)
                     {
-                        <a href="@Url.Action("HomePage", new { page = i })">
+                        <a href="@Url.Action("HomePage", new { page = currentPage - 1 })">
+                            <i class="fa-regular fa-circle-left"></i>
+                        </a>
+                    }
+
+                    @if (startPage > 1)
+                    {
+                        <a href="@Url.Action("HomePage", new { page = 1 })">1</a>
+
+                        @if (startPage > 2)
+                        {
+                            <span>...</span>
+                        }
+                    }
+
+                    @for (int i = startPage; i <= endPage; i++)
+                    {
+                        <a href="@Url.Action("HomePage", new { page = i })"
+                           class="@(i == currentPage ? "active-page" : "")">
                             @i
+                        </a>
+                    }
+
+                    @if (endPage < totalPages)
+                    {
+                        @if (endPage < totalPages - 1)
+                        {
+                            <span>...</span>
+                        }
+
+                        <a href="@Url.Action("HomePage", new { page = totalPages })">
+                            @totalPages
+                        </a>
+                    }
+
+                    @if (currentPage < totalPages)
+                    {
+                        <a href="@Url.Action("HomePage", new { page = currentPage + 1 })">
+                            <i class="fa-regular fa-circle-right"></i>
                         </a>
                     }
                 </div>
