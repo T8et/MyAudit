@@ -202,5 +202,40 @@ namespace WebHub.Controllers
             }
             return RedirectToRoute("Home");
         }
+
+        [ActionName("Expand")]
+        public async Task<IActionResult> Expand(int page = 1, int pagesize = 100)
+        {
+            var authData = HttpContext.Session.GetString("Authorization");
+            if (!string.IsNullOrEmpty(authData))
+            {
+                var parts = authData.Split(':');
+                var token = parts[0];
+                var reqAcc = parts.Length > 1 ? parts[1] : "";
+                if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(reqAcc))
+                {
+                    TempData["isSuccess"] = false;
+                    TempData["message"] = "Invalid session data";
+                    return RedirectToRoute("Home");
+                }
+                var result = await _http.SendAsync<RspCommon<BtUser>>(
+                    $"User/{reqAcc}",
+                    ReqType.GET
+                );
+                var account = result.Data;
+                var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
+                    $"Tran/Descend?page={page}&pageSize={pagesize}",
+                    ReqType.GET
+                );
+                var list = tranlist.Data;
+                var RespHomePage = new RespHomePage
+                {
+                    UserData = account,
+                    lstdata = list
+                };
+                return View("HomePage", RespHomePage);
+            }
+            return RedirectToRoute("Home");
+        }
     }
 }

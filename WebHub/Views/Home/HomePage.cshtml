@@ -196,7 +196,7 @@
                     <tr>
                         <th>Date</th>
                         <th>Item Name</th>
-                        <th>Item Cost</th>
+                        <th style="text-align:right;">Item Cost</th>
                         <th>Created By</th>
                     </tr>
                     @foreach (var tran in Model.lstdata!.LstResp)
@@ -204,7 +204,7 @@
                         <tr>
                             <td>@tran.TranDate</td>
                             <td>@tran.ItemDesc</td>
-                            <td>@tran.ItemCost</td> 
+                            <td style="text-align:right;">@String.Format("{0:N2}", @tran.ItemCost)</td>
                             <td>@tran.UserLog</td>
                         </tr>
                     }
@@ -220,6 +220,10 @@
                         int startPage = Math.Max(1, currentPage - range);
                         int endPage = Math.Min(totalPages, currentPage + range);
                     }
+
+                    <a href="/Home/Expand">
+                        <i class="fa-solid fa-maximize"></i>
+                    </a>
 
                     @if (currentPage > 1)
                     {
