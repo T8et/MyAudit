@@ -134,7 +134,7 @@ namespace WebHub.Controllers
         }
 
         [ActionName("Ascending")]
-        public async Task<IActionResult> Ascending(int page = 1)
+        public async Task<IActionResult> Ascending(int page = 1, int size = 6)
         {
             var authData = HttpContext.Session.GetString("Authorization");
             if (!string.IsNullOrEmpty(authData))
@@ -154,7 +154,7 @@ namespace WebHub.Controllers
                 );
                 var account = result.Data;
                 var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
-                    $"Tran/Ascend?page={page}&pageSize=6",
+                    $"Tran/Ascend?page={page}&pageSize={size}",
                     ReqType.GET
                 );
                 var list = tranlist.Data;
@@ -169,7 +169,7 @@ namespace WebHub.Controllers
         }
 
         [ActionName("Descending")]
-        public async Task<IActionResult> Descending(int page = 1)
+        public async Task<IActionResult> Descending(int page = 1, int size = 6)
         {
             var authData = HttpContext.Session.GetString("Authorization");
             if (!string.IsNullOrEmpty(authData))
@@ -189,7 +189,7 @@ namespace WebHub.Controllers
                 );
                 var account = result.Data;
                 var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
-                    $"Tran/Descend?page={page}&pageSize=6",
+                    $"Tran/Descend?page={page}&pageSize={size}",
                     ReqType.GET
                 );
                 var list = tranlist.Data;
@@ -231,7 +231,80 @@ namespace WebHub.Controllers
                 var RespHomePage = new RespHomePage
                 {
                     UserData = account,
-                    lstdata = list
+                    lstdata = list,
+                    fullpage = true
+                };
+                return View("HomePage", RespHomePage);
+            }
+            return RedirectToRoute("Home");
+        }
+
+        [ActionName("ExpAscending")]
+        public async Task<IActionResult> ExpAscending(int page = 1, int size = 100)
+        {
+            var authData = HttpContext.Session.GetString("Authorization");
+            if (!string.IsNullOrEmpty(authData))
+            {
+                var parts = authData.Split(':');
+                var token = parts[0];
+                var reqAcc = parts.Length > 1 ? parts[1] : "";
+                if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(reqAcc))
+                {
+                    TempData["isSuccess"] = false;
+                    TempData["message"] = "Invalid session data";
+                    return RedirectToRoute("Home");
+                }
+                var result = await _http.SendAsync<RspCommon<BtUser>>(
+                    $"User/{reqAcc}",
+                    ReqType.GET
+                );
+                var account = result.Data;
+                var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
+                    $"Tran/Ascend?page={page}&pageSize={size}",
+                    ReqType.GET
+                );
+                var list = tranlist.Data;
+                var RespHomePage = new RespHomePage
+                {
+                    UserData = account,
+                    lstdata = list,
+                    fullpage = true
+                };
+                return View("HomePage", RespHomePage);
+            }
+            return RedirectToRoute("Home");
+        }
+
+        [ActionName("ExpDescending")]
+        public async Task<IActionResult> ExpDescending(int page = 1, int size = 100)
+        {
+            var authData = HttpContext.Session.GetString("Authorization");
+            if (!string.IsNullOrEmpty(authData))
+            {
+                var parts = authData.Split(':');
+                var token = parts[0];
+                var reqAcc = parts.Length > 1 ? parts[1] : "";
+                if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(reqAcc))
+                {
+                    TempData["isSuccess"] = false;
+                    TempData["message"] = "Invalid session data";
+                    return RedirectToRoute("Home");
+                }
+                var result = await _http.SendAsync<RspCommon<BtUser>>(
+                    $"User/{reqAcc}",
+                    ReqType.GET
+                );
+                var account = result.Data;
+                var tranlist = await _http.SendAsync<RspCommon<RespTranList>>(
+                    $"Tran/Descend?page={page}&pageSize={size}",
+                    ReqType.GET
+                );
+                var list = tranlist.Data;
+                var RespHomePage = new RespHomePage
+                {
+                    UserData = account,
+                    lstdata = list,
+                    fullpage = true
                 };
                 return View("HomePage", RespHomePage);
             }

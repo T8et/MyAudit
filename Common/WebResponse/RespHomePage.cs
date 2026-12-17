@@ -12,5 +12,7 @@ namespace Common.WebResponse
         public List<BtTran>? TranData { get; set; }
 
         public RespTranList? lstdata { get; set; }
+
+        public bool fullpage { get; set; } = false;
     }
 }

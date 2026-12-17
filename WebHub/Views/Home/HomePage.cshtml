@@ -18,6 +18,7 @@
         .card{
             width: 100%;
             max-width: 500px;
+            max-height: 800px;
             padding: 30px;
             border-radius: 20px;
             border: 3px solid rgba(255,255,255,.2);
@@ -186,8 +187,16 @@
         <div class="card-content-body">
             <div class="card-content-control">
                 <div class="controls">
-                    <a href="/Home/Ascending" alt="Ascending"><i class="fa-solid fa-circle-arrow-up"></i></a>
-                    <a href="/Home/Descending" alt="Descending"><i class="fa-solid fa-circle-arrow-down"></i></a>
+                    @if (Model.fullpage)
+                    {
+                        <a href="/Home/ExpAscending" alt="Ascending"><i class="fa-solid fa-circle-arrow-up"></i></a>
+                        <a href="/Home/ExpDescending" alt="Descending"><i class="fa-solid fa-circle-arrow-down"></i></a>
+                    }
+                    else
+                    {
+                        <a href="/Home/Ascending" alt="Ascending"><i class="fa-solid fa-circle-arrow-up"></i></a>
+                        <a href="/Home/Descending" alt="Descending"><i class="fa-solid fa-circle-arrow-down"></i></a>            
+                    }
                     <a href="#" alt="New"><i class="fa-solid fa-circle-plus"></i></a>
                 </div>
             </div>
