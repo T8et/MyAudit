@@ -310,5 +310,31 @@ namespace WebHub.Controllers
             }
             return RedirectToRoute("Home");
         }
+
+
+        [ActionName("AddNew")]
+        public async Task<IActionResult> AddNew()
+        {
+            var authData = HttpContext.Session.GetString("Authorization");
+            if (!string.IsNullOrEmpty(authData))
+            {
+                var parts = authData.Split(':');
+                var token = parts[0];
+                var reqAcc = parts.Length > 1 ? parts[1] : "";
+                if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(reqAcc))
+                {
+                    TempData["isSuccess"] = false;
+                    TempData["message"] = "Invalid session data";
+                    return RedirectToRoute("Home");
+                }
+                var result = await _http.SendAsync<RspCommon<BtUser>>(
+                    $"User/{reqAcc}",
+                    ReqType.GET
+                );
+                var account = result.Data;
+                return View(account);
+            }
+            return RedirectToRoute("Home");
+        }
     }
 }

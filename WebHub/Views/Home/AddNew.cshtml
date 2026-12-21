@@ -1,0 +1,310 @@
+﻿@model BtUser
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@section Styles {
+    <style>
+        .card {
+            width: 100%;
+            max-width: 500px;
+            max-height: 800px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid rgba(255,255,255,.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,.2);
+            color: black;
+        }
+
+        .header-title p {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .header-title {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-label {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-label a {
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px;
+            background-color: white;
+            color: black;
+            border-radius: 20px;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-content-header {
+            text-align: start;
+        }
+
+        .card-content-header p {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            padding: 5px;
+        }
+
+        table {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            border: 1px solid #121111;
+            text-align: left;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        th {
+            border: 1px solid #121111;
+            text-align: left;
+            padding: 8px;
+            background-color: #dddddd;
+            color: black;
+            position: sticky;
+            font-size: 14px;
+            top: 0;
+            z-index: 10;
+        }
+
+        .card-content-container {
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .card-content-control .controls {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .card-content-control a {
+            text-decoration: none;
+            display: inline-block;
+            padding: 5px;
+            color: black;
+            font-size: 14px;
+        }
+
+        .card-content-control a:hover {
+            color: silver;
+        }
+
+        .card-content-control {
+            display: flex;
+            justify-content: flex-end;
+            background-color: rgb(93, 140, 141);
+        }
+
+        .card-content-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .card-content-footer a {
+            display: block;
+            text-decoration: none;
+            padding: 5px;
+            color: lightblue;
+        }
+
+        .btn-checkbill {
+            background-color: #16b85a;
+            margin-right: 2px;
+            min-width: 100px;
+            text-align: center;
+            color: black;
+        }
+
+        .btn-detailcost {
+            background-color: #e3a909;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .btn-checkbill a, .btn-detailcost a {
+            color: black;
+        }
+
+        .btn-checkbill a:hover, .btn-detailcost a:hover {
+            color: white;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .card-footer-header p {
+            padding: 5px;
+            margin: 0px;
+            font-size: 12px;
+        }
+
+        .active-page {
+            background: silver;
+        }
+
+        .active-page:hover {
+            background-color: grey;
+        }
+        .card-content-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            margin-bottom: 20px;
+        }
+
+        .two-columns {
+            grid-template-columns: 1.25fr 1fr;
+            gap: 0;
+        }
+
+        .box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .box label {
+            text-align: center;
+            border: 1px solid #ccc;
+            padding: 2.5px;
+            font-size: 12px;
+            background-color: #f2f2f2;
+        }
+
+        .box input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 3px;
+            border: 1px solid #ccc;
+            border-top: none;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .card-content-control {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .card-content-control input[type="submit"] {
+            width: 45%;
+            padding: 3px;
+            font-size: 14px;
+            background-color: lightgreen;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+    </style>
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="header-title">
+            <h4>Expense Tracker</h4>
+        </div>
+        <div class="header-label">
+            <a href="#">@Model?.UserName</a>
+        </div>
+    </div>
+    <div class="card-content">
+        <div class="card-content-header">
+            <p>Transaction History</p>
+        </div>
+        <div class="card-content-body">
+            <div class="card-content-control">
+                <div class="controls">
+                    <a href="/Home/Update" alt="Update"><i class="fa-regular fa-pen-to-square"></i></a>
+                    <a href="/Home/Delete" alt="Delete"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            </div>
+
+            <div class="card-content-container">
+                <div class="form-row">
+                    <div class="box">
+                        <label for="dateInput">Purchase Date</label>
+                        <input type="date" id="dateInput" name="dateInput">
+                    </div>
+                </div>
+
+                <div class="form-row two-columns">
+                    <div class="box">
+                        <label for="itemname">Item Name</label>
+                        <input type="text" id="itemname" name="itemname">
+                    </div>
+
+                    <div class="box">
+                        <label for="cost">Cost</label>
+                        <input type="number" id="cost" name="cost">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="box">
+                        <label for="remk">Remark</label>
+                        <input type="text" id="remk" name="remk">
+                    </div>
+                </div>
+
+                <div class="card-content-control">
+                    <input type="submit" value="Save" />
+                </div>
+            </div>
+            <div class="card-content-footer">
+                <div class="btn-checkbill">
+                    <a href="#" class="chkbill">Check Bill</a>
+                </div>
+                <div class="btn-detailcost">
+                    <a href="#" class="chkdtl">Detail Cost</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="card-footer-header">
+            <p>What News...</p>
+        </div>
+        <div class="card-footer-header">
+            <p>2026 Dec 17 to 18 Conso Release...</p>
+        </div>
+    </div>
+    <div class="page-footer">
+    </div>
+</div>
