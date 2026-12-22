@@ -133,26 +133,27 @@
         .card-content-footer a {
             display: block;
             text-decoration: none;
-            padding: 5px;
+            padding: 3px;
             color: lightblue;
         }
 
         .btn-checkbill {
             background-color: #16b85a;
             margin-right: 2px;
-            min-width: 100px;
+            width: 24%;
             text-align: center;
             color: black;
         }
 
         .btn-detailcost {
             background-color: #e3a909;
-            min-width: 100px;
+            width: 24%;
             text-align: center;
         }
 
         .btn-checkbill a, .btn-detailcost a {
             color: black;
+            font-size: 12px;
         }
 
         .btn-checkbill a:hover, .btn-detailcost a:hover {
@@ -188,7 +189,7 @@
         .form-row {
             display: grid;
             grid-template-columns: 1fr;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .two-columns {
@@ -202,7 +203,7 @@
         }
 
         .box label {
-            text-align: center;
+            text-align: start;
             border: 1px solid #ccc;
             padding: 2.5px;
             font-size: 12px;
@@ -216,6 +217,7 @@
             border: 1px solid #ccc;
             border-top: none;
             border-radius: 0;
+            font-size: 12px;
             background: transparent;
         }
 
@@ -225,10 +227,10 @@
         }
 
         .card-content-control input[type="submit"] {
-            width: 45%;
+            width: 24%;
             padding: 3px;
             font-size: 14px;
-            background-color: lightgreen;
+            background-color: #16b85a;
             border: 1px solid #ccc;
             cursor: pointer;
         }
@@ -251,42 +253,46 @@
         <div class="card-content-body">
             <div class="card-content-control">
                 <div class="controls">
+                    <a href="/Home/HomePage" alt="Update"><i class="fa-regular fa-circle-left"></i></a>
                     <a href="/Home/Update" alt="Update"><i class="fa-regular fa-pen-to-square"></i></a>
                     <a href="/Home/Delete" alt="Delete"><i class="fa-solid fa-trash"></i></a>
                 </div>
             </div>
 
-            <div class="card-content-container">
-                <div class="form-row">
-                    <div class="box">
-                        <label for="dateInput">Purchase Date</label>
-                        <input type="date" id="dateInput" name="dateInput">
-                    </div>
-                </div>
-
-                <div class="form-row two-columns">
-                    <div class="box">
-                        <label for="itemname">Item Name</label>
-                        <input type="text" id="itemname" name="itemname">
+            <form action="#" method="post">
+                <div class="card-content-container">
+                    <div class="form-row">
+                        <div class="box">
+                            <label for="dateInput">Purchase Date</label>
+                            <input type="date" id="dateInput" name="dateInput">
+                        </div>
                     </div>
 
-                    <div class="box">
-                        <label for="cost">Cost</label>
-                        <input type="number" id="cost" name="cost">
+                    <div class="form-row two-columns">
+                        <div class="box">
+                            <label for="itemname">Item Name</label>
+                            <input type="text" id="itemname" name="itemname">
+                        </div>
+
+                        <div class="box">
+                            <label for="cost">Cost</label>
+                            <input type="number" id="cost" name="cost">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="box">
+                            <label for="remk">Remark</label>
+                            <input type="text" id="remk" name="remk">
+                        </div>
+                    </div>
+
+                    <div class="card-content-control">
+                        <input type="submit" value="Save" />
                     </div>
                 </div>
-
-                <div class="form-row">
-                    <div class="box">
-                        <label for="remk">Remark</label>
-                        <input type="text" id="remk" name="remk">
-                    </div>
-                </div>
-
-                <div class="card-content-control">
-                    <input type="submit" value="Save" />
-                </div>
-            </div>
+            </form>
+            
             <div class="card-content-footer">
                 <div class="btn-checkbill">
                     <a href="#" class="chkbill">Check Bill</a>
