@@ -1,9 +1,9 @@
-﻿@model BtUser
+﻿@model RespAddNewModel
 @using X.PagedList
 @using X.PagedList.Mvc.Core
 
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "New Transaction";
 }
 
 @section Styles {
@@ -192,6 +192,10 @@
             margin-bottom: 15px;
         }
 
+        .form-dnone{
+            display: none;
+        }
+
         .two-columns {
             grid-template-columns: 1.25fr 1fr;
             gap: 0;
@@ -228,8 +232,8 @@
 
         .card-content-control input[type="submit"] {
             width: 24%;
-            padding: 3px;
-            font-size: 14px;
+             padding: 3px;
+            font-size: 12px;
             background-color: #16b85a;
             border: 1px solid #ccc;
             cursor: pointer;
@@ -243,7 +247,7 @@
             <h4>Expense Tracker</h4>
         </div>
         <div class="header-label">
-            <a href="#">@Model?.UserName</a>
+            <a href="#">@Model.UserData.Data.UserName</a>
         </div>
     </div>
     <div class="card-content">
@@ -259,31 +263,40 @@
                 </div>
             </div>
 
-            <form action="#" method="post">
+            <form action="/Tran/AddNew/" method="post" id="myForm">
                 <div class="card-content-container">
                     <div class="form-row">
                         <div class="box">
                             <label for="dateInput">Purchase Date</label>
-                            <input type="date" id="dateInput" name="dateInput">
+                            <input type="date" id="dateInput" name="TranDate">
                         </div>
                     </div>
 
                     <div class="form-row two-columns">
                         <div class="box">
                             <label for="itemname">Item Name</label>
-                            <input type="text" id="itemname" name="itemname">
+                            <input type="text" id="itemname" name="ItemDesc">
                         </div>
 
                         <div class="box">
                             <label for="cost">Cost</label>
-                            <input type="number" id="cost" name="cost">
+                            <input type="number" id="cost" name="ItemCost">
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="box">
                             <label for="remk">Remark</label>
-                            <input type="text" id="remk" name="remk">
+                            <input type="text" id="remk" name="XtraChar1">
+                        </div>
+                    </div>
+
+                    <span id="errorMessage" style="color:red; font-size: 12px;"></span>
+
+                    <div class="form-dnone">
+                        <div class="box">
+                            <input type="text" id="TranId" name="TranId">
+                            <input type="text" id="GrpId" name="GrpId" value="@Model.UserGrp.Data.GrpId">
                         </div>
                     </div>
 
@@ -314,3 +327,35 @@
     <div class="page-footer">
     </div>
 </div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            const now = new Date();
+
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+
+            $('#dateInput').val(now.toISOString().split('T')[0]);
+
+            $("#myForm").submit(function (e) {
+
+            e.preventDefault();
+
+            var itemName = $("#itemname").val().trim();
+            var quantity = $("#cost").val().trim();
+            var date = $("#dateInput").val();
+
+            // Check blank fields
+            if (itemName === "" || quantity === "" || date === "") {
+
+                $("#errorMessage").text("Please fill in all required fields.");
+
+                return false;
+            }
+            $("#errorMessage").text("");
+
+            this.submit();
+            });
+        });
+    </script>
+}

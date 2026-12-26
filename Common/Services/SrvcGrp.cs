@@ -83,5 +83,27 @@ namespace Common.Services
             }
             return RspCommon<BtGrp>.DataNotExist("401", "Group not exists");
         }
+
+        public async Task<RspCommon<BtGrp>> UserGrp(string id)
+        {
+            if(id is not null)
+            {
+                var grpdata = await (from a in _db.BtGrps
+                                     join b in _db.BtGrpDtls
+                                     on a.GrpId equals b.GrpId
+                                     where b.UserId == id
+                                     select a.GrpId).Distinct().ToListAsync();
+
+                if(grpdata is not null)
+                {
+                    var grplst = await _db.BtGrps
+                                    .Where(x => grpdata.Contains(x.GrpId))
+                                    .FirstOrDefaultAsync();
+                    return RspCommon<BtGrp>.Success("200", "Group Deleted Successfully", grplst);
+                }
+                return RspCommon<BtGrp>.DataNotExist("401", "Group not exists");
+            }
+            return RspCommon<BtGrp>.DataNotExist("401", "Group not exists");
+        }
     }
 }

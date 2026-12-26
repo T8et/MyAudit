@@ -368,8 +368,24 @@ namespace WebHub.Controllers
                     $"User/{reqAcc}",
                     ReqType.GET
                 );
-                var account = result.Data;
-                return View(account);
+
+                var grpdata = await _http.SendAsync<RspCommon<BtGrp>>(
+                    $"Group/UserGrp/{result.Data!.UserId}",
+                    ReqType.GET
+                );
+
+                if(result == null || grpdata == null)
+                {
+                    TempData["isSuccess"] = false;
+                    TempData["message"] = "Failed to retrieve user or group data";
+                    return RedirectToRoute("Home");
+                }
+                var AddNewData = new RespAddNewModel()
+                {
+                    UserData = result,
+                    UserGrp = grpdata
+                };
+                return View(AddNewData);
             }
             return RedirectToRoute("Home");
         }

@@ -52,5 +52,12 @@ namespace APIServices.Controllers
             var deldata = await _srvc.DelGrp(id);
             return Ok(deldata);
         }
+
+        [HttpGet("UserGrp/{id}")]
+        public async Task<IActionResult> UserGrp(string id)
+        {
+            var usergrp = await _srvc.UserGrp(id);
+            return Ok(usergrp);
+        }
     }
 }
