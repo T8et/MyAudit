@@ -58,7 +58,7 @@ namespace APIServices.Controllers
             return Ok(trans);
         }
 
-        [HttpPost]
+        [HttpPost("CreateTran")]
         public async Task<IActionResult> CreateTran(BtTran data)
         {
             var trans = await _srvc.CreateTran(data);

@@ -65,9 +65,14 @@ namespace WebHub.Controllers
                         TranData = result,
                         UserGrp = grpdata
                     };
-                    return View("Home/AddNew",respData);
+                    return RedirectToAction("AddNew", "Home", respData);
                 }
-                return View();
+                var resData = new RespAddNewModel()
+                {
+                    UserData = user,
+                    UserGrp = grpdata
+                };
+                return RedirectToAction("AddNew", "Home", resData);
             }
             else
             {
