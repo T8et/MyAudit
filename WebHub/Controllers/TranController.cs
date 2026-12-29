@@ -24,7 +24,6 @@ namespace WebHub.Controllers
             return View();
         }
 
-        [HttpPost]
         [ActionName("AddNew")]
         public async Task<IActionResult> AddNew(BtTran data)
         {
@@ -46,15 +45,15 @@ namespace WebHub.Controllers
                     ReqType.GET
                 );
 
-                var result = await _http.SendAsync<RspCommon<BtTran>>(
-                    $"Tran/CreateTran",
-                    ReqType.POST,
-                    data
-                );
-
                 var grpdata = await _http.SendAsync<RspCommon<BtGrp>>(
                     $"Group/UserGrp/{user.Data!.UserId}",
                     ReqType.GET
+                );
+
+                var result = await _http.SendAsync<RspCommon<BtTran>>(
+                    "Tran/CreateTran",
+                    ReqType.POST,
+                    data
                 );
 
                 if (result is not null && user is not null && grpdata is not null)

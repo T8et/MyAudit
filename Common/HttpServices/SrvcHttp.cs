@@ -16,7 +16,7 @@ namespace Common.HttpServices
 
         public async Task<T> SendAsync<T>(string url, ReqType reqType, object? data = null)
         {
-            var request = new HttpRequestMessage(new HttpMethod(reqType.ToString()), url);
+            var request  = new HttpRequestMessage(new HttpMethod(reqType.ToString()), url);
 
             if (data != null)
             {

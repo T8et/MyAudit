@@ -263,7 +263,7 @@
                 </div>
             </div>
 
-            <form action="/Tran/AddNew/" method="post" id="myForm">
+            <form method="post" action="/Tran/AddNew/" id="myForm">
                 <div class="card-content-container">
                     <div class="form-row">
                         <div class="box">
@@ -295,7 +295,6 @@
 
                     <div class="form-dnone">
                         <div class="box">
-                            <input type="text" id="TranId" name="TranId">
                             <input type="text" id="GrpId" name="GrpId" value="@Model.UserGrp.Data.GrpId">
                         </div>
                     </div>
@@ -329,7 +328,7 @@
 </div>
 
 @section Scripts{
-    <script>
+    @* <script>
         $(document).ready(function () {
             const now = new Date();
 
@@ -337,25 +336,25 @@
 
             $('#dateInput').val(now.toISOString().split('T')[0]);
 
-            $("#myForm").submit(function (e) {
+            // $("#myForm").submit(function (e) {
 
-            e.preventDefault();
+            // e.preventDefault();
 
-            var itemName = $("#itemname").val().trim();
-            var quantity = $("#cost").val().trim();
-            var date = $("#dateInput").val();
+            // var itemName = $("#itemname").val().trim();
+            // var quantity = $("#cost").val().trim();
+            // var date = $("#dateInput").val();
 
-            // Check blank fields
-            if (itemName === "" || quantity === "" || date === "") {
+            // // Check blank fields
+            // if (itemName === "" || quantity === "" || date === "") {
 
-                $("#errorMessage").text("Please fill in all required fields.");
+            //     $("#errorMessage").text("Please fill in all required fields.");
 
-                return false;
-            }
-            $("#errorMessage").text("");
+            //     return false;
+            // }
+            // $("#errorMessage").text("");
 
-            this.submit();
-            });
+            // this.submit();
+            //});
         });
-    </script>
+    </script> *@
 }
